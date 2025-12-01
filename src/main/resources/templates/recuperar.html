@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Recuperar Contraseña</title>
+    <link rel="stylesheet" th:href="@{Styles.css}">
+</head>
+<body>
+    <section class="formulario">
+        <h2>Recuperar Contraseña</h2>
+        <form th:action="@{/RecuperarClaveServlet}" method="post">
+            <label for="email">Ingresa tu correo:</label><br>
+            <input type="email" name="email" id="email" required><br><br>
+            <input type="submit" value="Recuperar"**class="btn_recuperar"**>
+        </form>
+
+         <p style="color:green;" th:if="${mensaje}" th:text="${mensaje}"></p>
+            <p style="color:red;" th:if="${error}" th:text="${error}"></p>
+
+            <p style="text-align:center; margin-top:20px;">
+                <a th:href="@{/presentacion}">← Volver al inicio</a>
+            </p>
+    </section>
+</body>
+</html>

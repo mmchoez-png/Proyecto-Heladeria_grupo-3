@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cambiar Contraseña - Sweet Ice 🍦</title>
+    <link th:href="@{Styles.css}" rel="stylesheet">
+</head>
+<body>
+
+<section class="formulario">
+    <h2>Cambiar Contraseña</h2>
+
+    <!-- Mensaje de error -->
+    <div th:if="${error}" style="color:red; text-align:center;">
+        <p th:text="${error}"></p>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    <div th:if="${mensaje}" style="color:green; text-align:center;">
+        <p th:text="${mensaje}"></p>
+    </div>
+
+    <form th:action="@{/cambiar-clave}" method="post">
+        <label for="email">Correo:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="nuevaClave">Nueva Contraseña:</label><br>
+        <input type="password" id="nuevaClave" name="nuevaClave" required><br><br>
+
+        <label for="confirmarClave">Confirmar Contraseña:</label><br>
+        <input type="password" id="confirmarClave" name="confirmarClave" required><br><br>
+
+        <button type="submit">Actualizar Contraseña</button>
+    </form>
+
+    <p style="text-align:center; margin-top:20px;">
+        <a th:href="@{/presentacion}">← Volver al inicio</a>
+    </p>
+</section>
+
+</body>
+</html>
+ 
+

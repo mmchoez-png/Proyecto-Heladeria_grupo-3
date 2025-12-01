@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Opiniones - Sweet Ice 🍦</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link th:href="@{menuUsuario.css}" rel="stylesheet">
+</head>
+<body class="comentarios-page">
+
+<!-- ======= VALIDACIÓN DE SESIÓN ======= -->
+<div th:if="${session.usuarioTipo != 'cliente'}" th:replace="redirect:/login"></div>
+
+<header class="header-sweet">
+    <div class="logo">
+        <img th:src="@{logo.png}" alt="Logo Sweet Ice">
+        <h1>Heladería Sweet Ice</h1>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/usuario}">Volver al Panel</a></li>
+            <li>
+                <a th:href="@{/carrito}" class="btn-carrito">
+                    <i class="fa-solid fa-cart-shopping"></i> Carrito
+                </a>
+            </li>
+            <li><a th:href="@{/logout}">Cerrar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+
+    <!-- FORMULARIO DE COMENTARIOS -->
+    <div class="form-box">
+        <h2><i class="fa-solid fa-comment-dots"></i> ¡Cuéntanos tu experiencia!</h2>
+        <form th:action="@{/comentarios/publicar}" method="post">
+            <div class="form-group">
+                <label>Calificación:</label>
+                <select name="calificacion">
+                    <option value="5">⭐⭐⭐⭐⭐ - ¡Excelente!</option>
+                    <option value="4">⭐⭐⭐⭐ - Muy bueno</option>
+                    <option value="3">⭐⭐⭐ - Regular</option>
+                    <option value="2">⭐⭐ - No me gustó</option>
+                    <option value="1">⭐ - Malo</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Tu opinión:</label>
+                <textarea name="comentario" placeholder="El helado de vainilla estaba delicioso..." required></textarea>
+            </div>
+            <button type="submit" class="btn-publicar">Publicar Comentario</button>
+        </form>
+    </div>
+
+    <h3 style="color: #880e4f; text-align: center;">Lo que dicen nuestros clientes</h3>
+
+    <!-- LISTADO DE COMENTARIOS DESDE BD -->
+    <div class="review-card" th:each="c : ${comentarios}">
+        <div class="user-info">
+            <span class="username" th:text="${c.usuario}">Usuario</span>
+            <span class="stars">
+                <i class="fa-solid fa-star" th:each="i : ${#numbers.sequence(1,c.calificacion)}"></i>
+                <i class="fa-regular fa-star" th:each="i : ${#numbers.sequence(c.calificacion+1,5)}"></i>
+            </span>
+        </div>
+        <p class="comment-text" th:text="${c.texto}">Comentario del usuario</p>
+    </div>
+
+</div>
+
+</body>
+</html>
+ 

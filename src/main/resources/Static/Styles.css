@@ -1,0 +1,359 @@
+
+:root {
+    /* ... tus variables existentes ... */
+    --crema: #f7f3e8;
+    --texto: #333;
+    --rosa: #ffe5e5; /* Esto es un rosa más oscuro que el que buscas para el banner */
+    --rosa-fuerte: #ff8c94;
+    --blanco: #ffffff;
+    --celeste: #e0f7fa; /* Si ya tienes esta */
+
+    /* -- NUEVA VARIABLE PARA EL BANNER ROSA PASTEL -- */
+    --rosa-pastel-claro: #FADDE1; /* Un rosa muy suave */
+    /* Puedes ajustar este color según tu preferencia */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--crema);
+    color: var(--texto);
+}
+
+/* ==========================
+   ENCABEZADO Y MENÚ
+   ========================== */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--rosa);
+    padding: 15px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    width: 60px;
+    margin-right: 10px;
+}
+
+.logo h1 {
+    font-size: 1.8em;
+    color: #d94f70;
+    
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: var(--rosa-fuerte);
+    color: var(--blanco);
+}
+
+
+
+/* ==========================
+   BANNER PRINCIPAL
+   ========================== */
+
+
+.banner {
+   
+    padding: 10px 10px; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    background-size: cover;      /* Asegura que la imagen cubra el área, recortando si es necesario. */
+    background-position: center; /* Centra la imagen en el contenedor. */
+    background-repeat: no-repeat; /* Evita que la imagen se repita si no cubre. */
+    
+    text-align: center;
+    position: relative;
+    color: var(--negro);
+    
+}
+.banner img{
+    height: auto;
+    width: auto;
+    
+    
+}
+
+
+.banner::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 50%; height: 50%;
+    /* Asegúrate de que el overlay es muy transparente o del color pastel */
+    background: rgba(250, 221, 225, 0.1); 
+    z-index: 0; /* Asegura que la capa esté detrás del texto */
+}
+
+.banner-texto {
+    position: relative;
+    z-index: 1; /* Esto es CLAVE: asegura que el texto esté encima del overlay y la imagen */
+}
+
+
+.boton {
+    background-color: var(--rosa-fuerte);
+    color: var(--blanco);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background-color: #d94f70;
+}
+
+/* ==========================
+   SECCIONES DE CONTENIDO
+   ========================== */
+
+.presentacion, .historia, .productos {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--blanco);
+    margin: 40px auto;
+    border-radius: 20px;
+    width: 85%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.presentacion h2, .historia h2, .productos h2 {
+    color: #d94f70;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.presentacion p, .historia p {
+    font-size: 1.1em;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ==========================
+   CATÁLOGO DE PRODUCTOS
+   ========================== */
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+    justify-items: center;
+}
+
+.producto {
+    background-color: var(--celeste);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.producto:hover {
+    transform: scale(1.05);
+}
+
+.producto img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 4px solid var(--celeste);
+}
+
+.producto h3 {
+    color: #d94f70;
+    margin-bottom: 10px;
+}
+
+/* ==========================
+   FORMULARIOS (LOGIN / REGISTRO)
+   ========================== */
+
+.formulario {
+    max-width: 400px;
+    margin: 70px auto;
+    background-color: var(--blanco);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.formulario h2 {
+    text-align: center;
+    color: #d94f70;
+    margin-bottom: 25px;
+}
+
+.formulario form {
+    display: flex;
+    flex-direction: column;
+}
+
+.formulario label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.formulario input {
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 2px solid var(--rosa);
+    border-radius: 10px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.formulario input:focus {
+    border-color: var(--rosa-fuerte);
+}
+
+.formulario button {
+    background-color: var(--rosa-fuerte);
+ 
+    color: var(--negro);
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.formulario button:hover {
+    background-color: #d94f70;
+}
+
+.formulario p {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9em;
+}
+
+.formulario a {
+    color: var(--rosa-fuerte);
+    text-decoration: none;
+}
+
+.formulario a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================
+   PIE DE PÁGINA
+   ========================== */
+
+footer {
+    background-color: var(--rosa);
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9em;
+    margin-top: 60px;
+    color: var(--negro);
+}
+
+/* ==========================
+   ADAPTACIÓN RESPONSIVA
+   ========================== */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .banner-texto h2 {
+        font-size: 1.8em;
+    }
+
+    .formulario {
+        width: 90%;
+    }
+}
+
+/* ==========================
+   SECCIÓN HISTORIA
+   ========================== */
+
+.historia-contenido {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.historia-texto {
+    flex: 1 1 400px;
+    text-align: justify;
+    line-height: 1.7;
+    color: var(--texto);
+}
+
+.historia-imagen img {
+    max-width: 500px;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.historia-imagen img:hover {
+    transform: scale(1.03);
+}
+
+/* Adaptación móvil */
+@media (max-width: 768px) {
+    .historia-contenido {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .historia-texto {
+        text-align: center;
+    }
+
+    .historia-imagen img {
+        max-width: 100%;
+    }
+}

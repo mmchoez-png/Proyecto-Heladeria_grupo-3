@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sweet Ice - Productos</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" th:href="@{Styles.css}">
+
+</head>
+
+<body>
+
+    <!-- ======= ENCABEZADO ======= -->
+    <header>
+        <div class="logo">
+            <img th:src="@{logo.png}" alt="Logo Sweet Ice">
+            <h1>Heladería Sweet Ice</h1>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a th:href="@{/presentacion}">Inicio</a></li>
+                <li><a th:href="@{/productos}" class="active">Productos</a></li>
+                <li><a th:href="@{/historia}">Historia</a></li>
+                <li><a th:href="@{/login}">Iniciar Sesión</a></li>
+                <li><a th:href="@{/registro}">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ======= SECCIÓN DE PRODUCTOS ======= -->
+    <section class="productos">
+            <h2>Nuestros Helados</h2>
+            <p>Descubre nuestros sabores más populares y déjate tentar por su dulzura 🍨</p>
+
+            <div class="catalogo">
+                <!-- Producto 1 -->
+                <div class="producto">
+                    <img src="vainilla.jpg" alt="Helado de vainilla">
+                    <h3>Helado de Vainilla</h3>
+                    <p>Clásico, cremoso y con el toque justo de dulzura.</p>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="producto">
+                    <img src="chocolate.jpeg" alt="Helado de chocolate">
+                    <h3>Helado de Chocolate</h3>
+                    <p>Intenso sabor a cacao con textura suave y deliciosa.</p>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="producto">
+                    <img src="fresa.jpg" alt="Helado de fresa">
+                    <h3>Helado de Fresa</h3>
+                    <p>Hecho con fresas naturales, ideal para los días soleados.</p>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="producto">
+                    <img src="maracuya.jpg" alt="Helado de maracuyá">
+                    <h3>Helado de Maracuyá</h3>
+                    <p>Refrescante y exótico, con el sabor tropical que encanta.</p>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="producto">
+                    <img src="mora.jpg" alt="Helado de mora">
+                    <h3>Helado de Mora</h3>
+                    <p>Un equilibrio perfecto entre dulce y ácido.</p>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="producto">
+                    <img src="oreo.jpg" alt="Helado de Oreo">
+                    <h3>Helado de Oreo</h3>
+                    <p>Crocante, cremoso y lleno de trozos de galleta.</p>
+                </div>
+            </div>
+        </section>
+
+    <!-- ======= PIE DE PÁGINA ======= -->
+    <footer>
+        <p>&copy; 2025 Sweet Ice 🍦 | Todos los derechos reservados</p>
+    </footer>
+
+</body>
+</html> 

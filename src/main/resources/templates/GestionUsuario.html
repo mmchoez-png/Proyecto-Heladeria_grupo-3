@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Usuarios - Sweet Ice</title>
+    <link th:href="@{menuAdm.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav class="menu-admin">
+    <a th:href="@{/admin}" class="menu-link">🏠 Inicio</a>
+    <a th:href="@{/admin/productos}" class="menu-link">🍨 Productos</a>
+    <a th:href="@{/admin/pedidos}" class="menu-link">🧾 Pedidos</a>
+    <a th:href="@{/admin/usuarios}" class="menu-link actual">👥 Usuarios Registrados</a>
+    <a th:href="@{/admin/reportes}" class="menu-link">📊 Reportes</a>
+    <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
+</nav>
+
+<header class="header">
+    <h1>Gestión de Usuarios Registrados</h1>
+    <input type="text" id="buscarUsuario" class="input-busqueda" placeholder="🔍 Buscar usuario...">
+</header>
+
+<main>
+    <table class="tabla-usuarios">
+        <thead>
+            <tr>
+                <th>ID Usuario</th>
+                <th>Nombre</th>
+                <th>Correo Electrónico</th>
+                <th>Username</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="usuario : ${listaUsuarios}">
+                <td th:text="${usuario.id}">1</td>
+                <td th:text="${usuario.nombre}">Nombre</td>
+                <td th:text="${usuario.correo}">correo@ejemplo.com</td>
+                <td th:text="${usuario.username}">usuario123</td>
+                <td class="acciones">
+                    <button class="btn-editar"
+                            th:onclick="'editarUsuario(' + ${usuario.id} + ', \'' + ${usuario.nombre} + '\', \'' + ${usuario.correo} + '\', \'' + ${usuario.username} + '\')'">
+                        ✏️
+                    </button>
+
+                    <a th:href="@{/admin/usuarios/eliminar/{id}(id=${usuario.id})}" 
+                       class="btn-eliminar"
+                       onclick="return confirm('¿Eliminar este usuario?')">🗑️</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+
+<!-- Modal para editar usuario -->
+<div class="modal" id="modalUsuario">
+    <div class="modal-content">
+        <h3>Editar Usuario</h3>
+        <form th:action="@{/admin/usuarios/actualizar}" method="post">
+            <input type="hidden" name="id" id="idUsuario">
+
+            <label>Nombre:</label>
+            <input type="text" name="nombre" id="nombreUsuario" required>
+
+            <label>Correo Electrónico:</label>
+            <input type="email" name="correo" id="correoUsuario" required>
+
+            <label>Nombre de Usuario:</label>
+            <input type="text" name="username" id="usernameUsuario" required>
+
+            <div class="modal-buttons">
+                <button type="submit" class="btn-guardar">Guardar</button>
+                <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+function editarUsuario(id, nombre, correo, username) {
+    document.getElementById('idUsuario').value = id;
+    document.getElementById('nombreUsuario').value = nombre;
+    document.getElementById('correoUsuario').value = correo;
+    document.getElementById('usernameUsuario').value = username;
+    document.getElementById('modalUsuario').style.display = 'flex';
+}
+
+function cerrarModal() {
+    document.getElementById('modalUsuario').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
+ 

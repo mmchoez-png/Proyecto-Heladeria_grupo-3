@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Panel de Usuario - Sweet Ice 🍦</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+        <link th:href="@{menuUsuario.css}" rel="stylesheet">
+    </head>
+    <body>
+
+        <div th:if="${session.usuarioTipo != 'cliente'}"
+             th:replace="redirect:/login"></div>
+
+        <header class="header-sweet">
+            <div class="logo">
+                <img th:src="@{/img/logo.png}" alt="Logo Sweet Ice">
+                <p class="site-title">Heladería Sweet Ice</p> </div>
+
+            <nav role="navigation">
+                <ul>
+                    <li><a th:href="@{/usuario}">Volver al Panel</a></li>
+
+                    <li>
+                        <a th:href="@{/carrito}" class="btn-carrito">
+                            <i class="fa-solid fa-cart-shopping"></i> Carrito
+                        </a>
+                    </li>
+
+                    <li><a th:href="@{/logout}">Cerrar sesión</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section class="welcome">
+                <h2>¡Bienvenido, <span th:text="${session.usuarioNombre}">Usuario</span> 🍦!</h2>
+                <p>Desde tu panel de usuario puedes:</p>
+            </section>
+
+            <div class="cards-container">
+
+                <a th:href="@{/perfil}" class="card">
+                    <i class="fa-solid fa-user"></i>
+                    <h3>Mi Perfil</h3>
+                    <p>Editar tus datos personales</p>
+                </a>
+
+                <a th:href="@{/carrito}" class="card">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <h3>Carrito</h3>
+                    <p>Ver y gestionar tu carrito</p>
+                </a>
+
+                <a th:href="@{/productos}" class="card">
+                    <i class="fa-solid fa-ice-cream"></i>
+                    <h3>Productos</h3>
+                    <p>Explorar nuestros sabores</p>
+                </a>
+
+                <a th:href="@{/historial}" class="card">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <h3>Historial</h3>
+                    <p>Revisar tus pedidos anteriores</p>
+                </a>
+
+                <a th:href="@{/comentarios}" class="card">
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <h3>Comentarios</h3>
+                    <p>Dejar tus opiniones</p>
+                </a>
+
+                <a th:href="@{/soporte}" class="card">
+                    <i class="fa-solid fa-headset"></i>
+                    <h3>Soporte</h3>
+                    <p>Contactar al equipo de ayuda</p>
+                </a>
+
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Sweet Ice 🍦 | Todos los derechos reservados</p>
+        </footer>
+
+    </body>
+</html>

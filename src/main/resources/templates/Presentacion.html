@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Heladería Sweet Ice</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{Styles.css}">
+</head>
+<body>
+    <!-- ======= MENÚ ======= -->
+    <header>
+        <div class="logo">
+            <img th:src="@{logo.png}" alt="Logo Sweet Ice"/>
+            <h1>Heladería Sweet Ice</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/presentacion}" class="active">Inicio</a></li>
+                <li><a th:href="@{/productos}">Productos</a></li>
+                <li><a th:href="@{/historia}">Historia</a></li>
+                <li><a th:href="@{/login}">Iniciar sesión</a></li>
+                <li><a th:href="@{/registro}">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ======= BANNER ======= -->
+    <section class="banner">
+        <div class="banner-texto">
+            <img th:src="@{presentacion.jpg}" alt="Helados Sweet Ice" />
+            <h2>¡El sabor que alegra tus días!</h2>
+            <p>Disfruta nuestros helados artesanales, frescos y llenos de amor ❤</p>
+            <a th:href="@{/productos}" class="boton">Ver Productos</a>
+        </div>
+    </section>
+
+    <!-- ======= PRESENTACIÓN ======= -->
+    <section class="presentacion">
+        <h2>Bienvenido a Sweet Ice 🍨</h2>
+        <p>
+            En <strong>Sweet Ice</strong> combinamos tradición, creatividad y frescura para ofrecerte helados irresistibles.
+            Cada sabor está inspirado en momentos felices y elaborados con ingredientes 100% naturales.
+        </p>
+    </section>
+
+    <!-- ======= FOOTER ======= -->
+    <footer>
+        <p>© 2025 Heladería Sweet Ice | Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
+ 
+

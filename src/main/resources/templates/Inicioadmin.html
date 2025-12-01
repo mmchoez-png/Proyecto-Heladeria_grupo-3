@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración - Sweet Ice 🍦</title>
+    <link th:href="@{menuAdm.css}" rel="stylesheet">
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="admin-header-left">
+        <img th:src="@{logo.png}" alt="Logo Sweet Ice">
+        <div>
+            <h1>Panel de Administración</h1>
+            <p class="sub">Sweet Ice · Gestión de heladería</p>
+        </div>
+    </div>
+
+    <div class="admin-header-right">
+        <span class="welcome">Bienvenido, <span th:text="${session.usuarioNombre}">Admin</span></span>
+        <a class="btn-logout" th:href="@{/logout}">Cerrar sesión</a>
+    </div>
+</header>
+
+<main class="admin-main">
+
+    <section class="grid-menu">
+        <a th:href="@{/gestion-productos}" class="menu-card">
+            <div class="card-icon">🍨</div>
+            <h3>Gestionar Productos</h3>
+        </a>
+
+        <a th:href="@{/pedidos}" class="menu-card">
+            <div class="card-icon">🧾</div>
+            <h3>Ver Pedidos</h3>
+        </a>
+
+        <a th:href="@{/gestion-usuarios}" class="menu-card">
+            <div class="card-icon">👥</div>
+            <h3>Usuarios Registrados</h3>
+        </a>
+
+        <a th:href="@{/reportes}" class="menu-card highlight">
+            <div class="card-icon">📊</div>
+            <h3>Reportes</h3>
+        </a>
+    </section>
+
+    <section class="summary">
+        <div class="summary-card">
+            <h4>Ventas hoy</h4>
+            <p th:text="${ventasHoy}">--</p>
+        </div>
+        <div class="summary-card">
+            <h4>Sabor más vendido</h4>
+            <p th:text="${saborMasVendido}">--</p>
+        </div>
+        <div class="summary-card">
+            <h4>Ganancias del mes</h4>
+            <p th:text="${gananciasMes}">--</p>
+        </div>
+    </section>
+
+</main>
+
+<script th:src="@{/js/admin-dashboard.js}"></script>
+
+</body>
+</html>
+ 
+

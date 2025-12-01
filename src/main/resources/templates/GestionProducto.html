@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Productos - Sweet Ice</title>
+    <link th:href="@{menuAdm.css}" rel="stylesheet">
+</head>
+<body>
+
+<nav class="menu-admin">
+    <a th:href="@{/admin}" class="menu-link">🏠 Inicio</a>
+    <a th:href="@{/admin/productos}" class="menu-link actual">🍨 Productos</a>
+    <a th:href="@{/admin/pedidos}" class="menu-link">🧾 Pedidos</a>
+    <a th:href="@{/admin/usuarios}" class="menu-link">👥 Usuarios Registrados</a>
+    <a th:href="@{/admin/reportes}" class="menu-link">📊 Reportes</a>
+    <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
+</nav>
+
+<header class="header">
+    <h1>Panel de Administración<br>Sweet Ice</h1>
+    <button class="btn-agregar" onclick="abrirModal()">+ Agregar nuevo producto</button>
+</header>
+
+<main>
+    <table class="tabla-productos">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="producto : ${listaProductos}">
+                <td th:text="${producto.id}">1</td>
+                <td><img th:src="@{${producto.imagen}}" class="img-prod" alt="Producto"></td>
+                <td th:text="${producto.nombre}">Nombre</td>
+                <td th:text="'$' + ${producto.precio}">$0.00</td>
+                <td th:text="${producto.categoria}">Categoría</td>
+                <td th:text="${producto.estado}">Activo</td>
+                <td class="acciones">
+                    <button class="btn-editar"
+                        th:onclick="'editarProducto(\'' + ${producto.id} + '\', \'' + ${producto.nombre} + '\', \'' + ${producto.precio} + '\', \'' + ${producto.categoria} + '\', \'' + ${producto.estado} + '\')'">
+                        ✏️
+                    </button>
+                    <a th:href="@{/admin/productos/eliminar/{id}(id=${producto.id})}" 
+                       class="btn-eliminar" 
+                       onclick="return confirm('¿Eliminar producto?')">🗑️</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</main>
+
+<!-- Modal agregar/editar -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h3>Agregar / Editar producto</h3>
+        <form th:action="@{/admin/productos}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="accion" id="accion" value="guardar">
+            <input type="hidden" name="id" id="id">
+
+            <label>Imagen:</label>
+            <input type="file" name="imagen">
+
+            <label>Nombre:</label>
+            <input type="text" name="nombre" id="nombre" required>
+
+            <label>Categoría:</label>
+            <select name="categoria" id="categoria">
+                <option>Cremas</option>
+                <option>Frutas</option>
+                <option>Especiales</option>
+            </select>
+
+            <label>Precio:</label>
+            <input type="number" step="0.01" name="precio" id="precio" required>
+
+            <label>Estado:</label>
+            <select name="estado" id="estado">
+                <option>Activo</option>
+                <option>Inactivo</option>
+            </select>
+
+            <div class="modal-buttons">
+                <button type="submit" class="btn-guardar">Guardar</button>
+                <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function abrirModal() {
+        document.getElementById('modal').style.display = 'flex';
+    }
+    function cerrarModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
+ 
+
