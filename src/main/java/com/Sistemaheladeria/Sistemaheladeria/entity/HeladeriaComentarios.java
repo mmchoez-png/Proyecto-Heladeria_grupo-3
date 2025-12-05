@@ -1,27 +1,23 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.Sistemaheladeria.Sistemaheladeria.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-
+import jakarta.persistence.*;
 
 @Entity
-@Table(name="comentarios")
+@Table(name = "comentarios") 
 public class HeladeriaComentarios {
-      @Id
+
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column (unique =true, length= 5)
     private Integer id;
-    private String usuario_id;
-    private String estrellas;
-    private String fecha;
+    
+    private String usuario_id; 
+    
+    private String estrellas; 
+    
+    private String fecha; 
+    
+    private String opinion; 
 
     public Integer getId() {
         return id;
@@ -54,8 +50,13 @@ public class HeladeriaComentarios {
     public void setFecha(String fecha) {
         this.fecha = fecha;
     }
-    
 
-    
-    
-}
+    public String getOpinion() {
+        return opinion;
+    }
+
+    public void setOpinion(String opinion) {
+        this.opinion = opinion;
+    }
+
+} 

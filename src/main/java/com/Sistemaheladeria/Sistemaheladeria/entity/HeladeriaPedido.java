@@ -24,7 +24,7 @@ public class HeladeriaPedido {
     private String numero_pedido;
     private String usuario_id;
     private String fecha;
-    private String total;
+    private String precio;
     private String estado;
 
     public Integer getId() {
@@ -59,12 +59,12 @@ public class HeladeriaPedido {
         this.fecha = fecha;
     }
 
-    public String getTotal() {
-        return total;
+    public String getPrecio() {
+        return precio;
     }
 
-    public void setTotal(String total) {
-        this.total = total;
+    public void setPrecio(String precio) {
+        this.precio = precio;
     }
 
     public String getEstado() {
@@ -74,5 +74,5 @@ public class HeladeriaPedido {
     public void setEstado(String estado) {
         this.estado = estado;
     }
-   
+
 }

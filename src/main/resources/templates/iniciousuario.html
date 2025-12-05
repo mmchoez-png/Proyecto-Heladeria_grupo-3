@@ -4,20 +4,19 @@
         <title>Panel de Usuario - Sweet Ice 🍦</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
         <link th:href="@{menuUsuario.css}" rel="stylesheet">
     </head>
     <body>
-
-        <div th:if="${session.usuarioTipo != 'cliente'}"
-             th:replace="redirect:/login"></div>
-
+        
+        <div th:if="${session.usuarioTipo == null or session.usuarioTipo != 'cliente'}">
+          
+            window.location.href = [[@{/login}]];
+          
+        </div>
         <header class="header-sweet">
             <div class="logo">
-                <img th:src="@{/img/logo.png}" alt="Logo Sweet Ice">
+                <img th:src="@{logo.png}" alt="Logo Sweet Ice"> 
                 <p class="site-title">Heladería Sweet Ice</p> </div>
-
             <nav role="navigation">
                 <ul>
                     <li><a th:href="@{/usuario}">Volver al Panel</a></li>
@@ -29,8 +28,10 @@
                     </li>
 
                     <li><a th:href="@{/logout}">Cerrar sesión</a></li>
+                   
                 </ul>
             </nav>
+            
         </header>
 
         <main>
@@ -39,44 +40,53 @@
                 <p>Desde tu panel de usuario puedes:</p>
             </section>
 
-            <div class="cards-container">
+                        <div class="cards-container">
 
                 <a th:href="@{/perfil}" class="card">
+                    <img th:src="@{perfil.png}" alt="perfil"> 
                     <i class="fa-solid fa-user"></i>
                     <h3>Mi Perfil</h3>
                     <p>Editar tus datos personales</p>
                 </a>
 
                 <a th:href="@{/carrito}" class="card">
+                    <img th:src="@{carrito.png}" alt="carrito"> 
                     <i class="fa-solid fa-cart-shopping"></i>
                     <h3>Carrito</h3>
                     <p>Ver y gestionar tu carrito</p>
                 </a>
 
-                <a th:href="@{/productos}" class="card">
+                <a th:href="@{/productousuario}" class="card">
+                    <img th:src="@{helado.png}" alt="helado"> 
                     <i class="fa-solid fa-ice-cream"></i>
                     <h3>Productos</h3>
                     <p>Explorar nuestros sabores</p>
                 </a>
 
                 <a th:href="@{/historial}" class="card">
+                    <img th:src="@{historial.png}" alt="historial"> 
                     <i class="fa-solid fa-clock-rotate-left"></i>
                     <h3>Historial</h3>
                     <p>Revisar tus pedidos anteriores</p>
                 </a>
 
                 <a th:href="@{/comentarios}" class="card">
+                    <img th:src="@{comentarios.png}" alt="comentario"> 
                     <i class="fa-solid fa-comment-dots"></i>
                     <h3>Comentarios</h3>
                     <p>Dejar tus opiniones</p>
                 </a>
 
+                
                 <a th:href="@{/soporte}" class="card">
+                    <img th:src="@{soporte.png}" alt="soporte"> 
                     <i class="fa-solid fa-headset"></i>
+                  
                     <h3>Soporte</h3>
+                    
                     <p>Contactar al equipo de ayuda</p>
                 </a>
-
+          
             </div>
         </main>
 

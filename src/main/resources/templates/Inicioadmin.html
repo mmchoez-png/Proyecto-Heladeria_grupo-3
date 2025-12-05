@@ -1,71 +1,88 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Panel de Administración - Sweet Ice 🍦</title>
-    <link th:href="@{menuAdm.css}" rel="stylesheet">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+        <meta name="description" content="Panel de Administración para la gestión de Sweet Ice.">
 
-<header class="admin-header">
-    <div class="admin-header-left">
-        <img th:src="@{logo.png}" alt="Logo Sweet Ice">
-        <div>
-            <h1>Panel de Administración</h1>
-            <p class="sub">Sweet Ice · Gestión de heladería</p>
-        </div>
-    </div>
+        <title>Panel de Administración - Sweet Ice 🍦</title>
 
-    <div class="admin-header-right">
-        <span class="welcome">Bienvenido, <span th:text="${session.usuarioNombre}">Admin</span></span>
-        <a class="btn-logout" th:href="@{/logout}">Cerrar sesión</a>
-    </div>
-</header>
+        <link rel="icon" th:href="@{favicon.ico}" type="image/x-icon">
 
-<main class="admin-main">
+        <link th:href="@{menuAdm.css}" rel="stylesheet">
+    </head>
+    <body>
 
-    <section class="grid-menu">
-        <a th:href="@{/gestion-productos}" class="menu-card">
-            <div class="card-icon">🍨</div>
-            <h3>Gestionar Productos</h3>
-        </a>
+        <header class="admin-header">
+            <div class="admin-header-left">
+                <img th:src="@{logo.png}" alt="Logo Sweet Ice">
+                <div>
+                    <h1>Panel de Administración</h1>
+                    <p class="sub">Sweet Ice · Gestión de heladería</p>
 
-        <a th:href="@{/pedidos}" class="menu-card">
-            <div class="card-icon">🧾</div>
-            <h3>Ver Pedidos</h3>
-        </a>
+                </div>
+            </div>
 
-        <a th:href="@{/gestion-usuarios}" class="menu-card">
-            <div class="card-icon">👥</div>
-            <h3>Usuarios Registrados</h3>
-        </a>
+            <div class="admin-header">
+                <div class="admin-header-right">
+                <span class="welcome">Bienvenido, <span th:text="${session.usuarioNombre}">Admin</span></span>
+                
+                <a class="btn-logout" th:href="@{/logout}">Cerrar sesión</a>
+            </div>
+        </header>
+        
+        
 
-        <a th:href="@{/reportes}" class="menu-card highlight">
-            <div class="card-icon">📊</div>
-            <h3>Reportes</h3>
-        </a>
-    </section>
+        <main class="admin-main">
+            
 
-    <section class="summary">
-        <div class="summary-card">
-            <h4>Ventas hoy</h4>
-            <p th:text="${ventasHoy}">--</p>
-        </div>
-        <div class="summary-card">
-            <h4>Sabor más vendido</h4>
-            <p th:text="${saborMasVendido}">--</p>
-        </div>
-        <div class="summary-card">
-            <h4>Ganancias del mes</h4>
-            <p th:text="${gananciasMes}">--</p>
-        </div>
-    </section>
+       
+            
+            
+            <section class="grid-menu">
+               
+                
+                
+                <a th:href="@{/gestionproducto}" class="menu-card">
+                    <div class="card-icon">🍨</div>
+                    <h3>Gestionar Productos</h3>
+                    
+                </a>
 
-</main>
+                <a th:href="@{/gestionpedido}" class="menu-card">
+                    <div class="card-icon">🧾</div>
+                    <h3>Ver Pedidos</h3>
+                </a>
 
-<script th:src="@{/js/admin-dashboard.js}"></script>
+                <a th:href="@{/gestionusuario}" class="menu-card">
+                    <div class="card-icon">👥</div>
+                    <h3>Usuarios Registrados</h3>
+                </a>
 
-</body>
+                <a th:href="@{/reportes}" class="menu-card highlight">
+                    <div class="card-icon">📊</div>
+                    <h3>Reportes</h3>
+                </a>
+            </section>
+
+            <section class="summary">
+                <div class="summary-card">
+                    <h4>Ventas hoy</h4>
+                    <p th:text="${#numbers.formatCurrency(ventasHoy)}">0,00 €</p>
+                </div>
+                <div class="summary-card">
+                    <h4>Sabor más vendido</h4>
+                    <p th:text="${saborMasVendido} ?: 'No disponible'">--</p>
+                </div>
+                <div class="summary-card">
+                    <h4>Ganancias del mes</h4>
+                    <p th:text="${#numbers.formatCurrency(gananciasMes)}">0,00 €</p>
+                </div>
+            </section>
+
+        </main>
+
+       
+
+    </body>
 </html>
- 
-

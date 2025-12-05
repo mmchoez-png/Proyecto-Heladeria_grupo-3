@@ -8,18 +8,15 @@
 <body>
     <section class="formulario">
         <h2>Recuperar Contraseña</h2>
-        <form th:action="@{/RecuperarClaveServlet}" method="post">
-            <label for="email">Ingresa tu correo:</label><br>
-            <input type="email" name="email" id="email" required><br><br>
-            <input type="submit" value="Recuperar"**class="btn_recuperar"**>
+        <form action="/RecuperarClaveServlet" method="POST">
+            <input type="email" name="email" required>
+
+            <button type="submit">Recuperar</button>
+           
         </form>
-
-         <p style="color:green;" th:if="${mensaje}" th:text="${mensaje}"></p>
-            <p style="color:red;" th:if="${error}" th:text="${error}"></p>
-
-            <p style="text-align:center; margin-top:20px;">
-                <a th:href="@{/presentacion}">← Volver al inicio</a>
-            </p>
+        <p style="text-align:center; margin-top:20px;">
+            <a th:href="@{/presentacion}">← Volver al inicio</a>
+        </p>
     </section>
 </body>
 </html>

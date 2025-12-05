@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title th:text="'Mi Perfil | Sweet Ice'">Mi Perfil</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link th:href="@{menuUsuario.css}" rel="stylesheet"> 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        
+        
+    </head>
+
+    <body>
+        <header class="header-sweet">
+            <div class="logo">
+                <img th:src="@{logo.png}" alt="Logo Sweet Ice">
+                <h1>Heladería Sweet Ice</h1>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a th:href="@{/usuario}">Volver al Panel</a></li>
+
+                    <li>
+                        <a th:href="@{/carrito}" class="btn-carrito">
+                            <i class="fa-solid fa-cart-shopping"></i> Carrito
+                        </a>
+                    </li>
+
+                    <li><a th:href="@{/logout}">Cerrar sesión</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+      
+
+        <section class="welcome">
+            <h2><i class="fa-solid fa-user-gear"></i> Editar Mi Perfil</h2>
+            <p>Visualiza y actualiza tu información personal</p>
+        </section>
+
+        <div class="main-content-container">
+            <div class="profile-container">
+
+                <div th:if="${exito}" class="alert-message success">
+                    <p>¡Datos actualizados con éxito!</p>
+                </div>
+                <div th:if="${error}" class="alert-message error">
+                    <p th:text="${error}"></p>
+                </div>
+
+                <hr>
+                <h3>Datos Personales</h3>
+
+                <form th:action="@{/perfil/actualizar}" method="POST" class="profile-form" id="datos-personales-form">
+
+                    <div class="data-row">
+                        <div class="data-label">Cédula:</div>
+                        <div class="static-view">
+                            <span class="data-value" th:text="${usuario.cedula}"></span>
+                            <i class="fa-solid fa-pen edit-icon" onclick="activarEdicion('datos-personales-form')"></i>
+                        </div>
+                        <div class="edit-form-group">
+                            <input type="text" name="cedula" id="cedula" th:value="${usuario.cedula}" class="form-input" readonly>
+                        </div>
+                    </div>
+
+                    <div class="data-row">
+                        <div class="data-label">Nombre:</div>
+                        <div class="static-view">
+                            <span class="data-value" th:text="${usuario.nombre_completo}"></span>
+                            <i class="fa-solid fa-pen edit-icon" onclick="activarEdicion('datos-personales-form')"></i>
+                        </div>
+                        <div class="edit-form-group">
+                            <input type="text" name="nombre" id="nombre" th:value="${usuario.nombre_completo}" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="data-row">
+                        <div class="data-label">Correo:</div>
+                        <div class="static-view">
+                            <span class="data-value" th:text="${usuario.correo}"></span>
+                            <i class="fa-solid fa-pen edit-icon" onclick="activarEdicion('datos-personales-form')"></i>
+                        </div>
+                        <div class="edit-form-group">
+                            <input type="email" name="correo" id="correo" th:value="${usuario.correo}" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="data-row">
+                        <div class="data-label">Contraseña:</div>
+                        <div class="static-view">
+                            <span class="data-value"></span> 
+                            <i class="fa-solid fa-pen edit-icon" onclick="activarEdicion('datos-personales-form')"></i>
+                        </div>
+                        <div class="edit-form-group">
+                            <input type="password" name="contrasena" id="contrasena"
+                                   placeholder="Dejar vacío para no cambiar"
+                                   class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-cancelar" onclick="desactivarEdicion('datos-personales-form')">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn btn-guardar">
+                            Guardar Cambios
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+        <script>
+            function activarEdicion(id) {
+                document.getElementById(id).classList.add("is-editing");
+            }
+            function desactivarEdicion(id) {
+                document.getElementById(id).classList.remove("is-editing");
+                // Recarga la página para mostrar los datos no guardados y ocultar los inputs
+                window.location.href = window.location.pathname; 
+            }
+        </script>
+        <script>
+            // Función para mostrar la alerta
+            function displayAlert(message, type) {
+                const container = document.getElementById('alert-container');
+                container.innerHTML = <div class="alert-message ${type}"><p>${message}</p></div>;
+            }
+
+            // Función para actualizar los valores estáticos después del guardado exitoso
+            function updateStaticValues(form) {
+                document.querySelector('[data-field="nombre_completo"]').textContent = form.nombre.value;
+                document.querySelector('[data-field="correo"]').textContent = form.correo.value;
+                form.contrasena.value = '';
+            }
+
+            // Manejo del envío del formulario con AJAX
+            const formElement = document.getElementById('datos-personales-form');
+            
+            // Verificamos que el formulario exista antes de adjuntar el listener
+            if (formElement) {
+                formElement.addEventListener('submit', function(event) {
+                    event.preventDefault(); // <--- ESTA LÍNEA ES LA CLAVE PARA NO RECARGAR
+                    
+                    const form = event.target;
+                    const formData = new FormData(form);
+
+                    // Usamos fetch (JavaScript) para enviar los datos en segundo plano
+                    fetch('/perfil/actualizar', {
+                        method: 'POST',
+                        body: new URLSearchParams(formData)
+                    })
+                    .then(response => response.text())
+                    .then(responseText => {
+                        document.getElementById('alert-container').innerHTML = '';
+
+                        if (responseText.trim() === 'SUCCESS') {
+                            displayAlert('¡Datos actualizados con éxito!', 'success');
+                            updateStaticValues(form);
+                            desactivarEdicion('datos-personales-form', false);
+                            
+                        } else {
+                            displayAlert(responseText.replace('ERROR: ', 'Error al guardar: '), 'error');
+                            desactivarEdicion('datos-personales-form', false);
+                        }
+                    })
+                    .catch(error => {
+                        displayAlert('Error de conexión con el servidor. Intente más tarde.', 'error');
+                        desactivarEdicion('datos-personales-form', false);
+                        console.error('Error de fetch:', error);
+                    });
+                });
+            }
+
+            // Funciones de control de edición
+            function activarEdicion(id) {
+                document.getElementById(id).classList.add("is-editing");
+                document.getElementById('alert-container').innerHTML = ''; 
+            }
+            
+            function desactivarEdicion(id, shouldReload) {
+                document.getElementById(id).classList.remove("is-editing");
+                if (shouldReload) {
+                    window.location.href = window.location.pathname; 
+                }
+            }
+        </script>
+
+    </body>
+</html>
+

@@ -1,96 +1,178 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Gestión de Usuarios - Sweet Ice</title>
-    <link th:href="@{menuAdm.css}" rel="stylesheet">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <title>Gestión de Usuarios - Sweet Ice</title>
+        <link th:href="@{menuAdm.css}" rel="stylesheet">
+        
+        <style>
+            .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+            .modal-content { background: white; padding: 20px; border-radius: 8px; width: 400px; display: flex; flex-direction: column; gap: 10px; }
+            .modal-content label { font-weight: bold; margin-top: 10px; }
+            .modal-content input, .modal-content select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+            .btn-acciones-modal { margin-top: 20px; display: flex; justify-content: space-between; }
+            .btn-guardar { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+            .btn-cancelar { background-color: #f44336; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        </style>
+    </head>
+    <body>
 
-<nav class="menu-admin">
-    <a th:href="@{/admin}" class="menu-link">🏠 Inicio</a>
-    <a th:href="@{/admin/productos}" class="menu-link">🍨 Productos</a>
-    <a th:href="@{/admin/pedidos}" class="menu-link">🧾 Pedidos</a>
-    <a th:href="@{/admin/usuarios}" class="menu-link actual">👥 Usuarios Registrados</a>
-    <a th:href="@{/admin/reportes}" class="menu-link">📊 Reportes</a>
-    <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
-</nav>
+        <nav class="menu-admin">
+            <a th:href="@{/inicioadmin}" class="menu-link">🏠 Inicio</a>
+            <a th:href="@{/gestionproducto}" class="menu-link">🍨 Productos</a>
+            <a th:href="@{/gestionpedido}" class="menu-link">🧾 Pedidos</a>
+            <a th:href="@{/gestionusuario}" class="menu-link actual">👥 Usuarios Registrados</a>
+            <a th:href="@{/reportes}" class="menu-link">📊 Reportes</a>
+            <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
+        </nav>
 
-<header class="header">
-    <h1>Gestión de Usuarios Registrados</h1>
-    <input type="text" id="buscarUsuario" class="input-busqueda" placeholder="🔍 Buscar usuario...">
-</header>
-
-<main>
-    <table class="tabla-usuarios">
-        <thead>
-            <tr>
-                <th>ID Usuario</th>
-                <th>Nombre</th>
-                <th>Correo Electrónico</th>
-                <th>Username</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="usuario : ${listaUsuarios}">
-                <td th:text="${usuario.id}">1</td>
-                <td th:text="${usuario.nombre}">Nombre</td>
-                <td th:text="${usuario.correo}">correo@ejemplo.com</td>
-                <td th:text="${usuario.username}">usuario123</td>
-                <td class="acciones">
-                    <button class="btn-editar"
-                            th:onclick="'editarUsuario(' + ${usuario.id} + ', \'' + ${usuario.nombre} + '\', \'' + ${usuario.correo} + '\', \'' + ${usuario.username} + '\')'">
-                        ✏️
-                    </button>
-
-                    <a th:href="@{/admin/usuarios/eliminar/{id}(id=${usuario.id})}" 
-                       class="btn-eliminar"
-                       onclick="return confirm('¿Eliminar este usuario?')">🗑️</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</main>
-
-<!-- Modal para editar usuario -->
-<div class="modal" id="modalUsuario">
-    <div class="modal-content">
-        <h3>Editar Usuario</h3>
-        <form th:action="@{/admin/usuarios/actualizar}" method="post">
-            <input type="hidden" name="id" id="idUsuario">
-
-            <label>Nombre:</label>
-            <input type="text" name="nombre" id="nombreUsuario" required>
-
-            <label>Correo Electrónico:</label>
-            <input type="email" name="correo" id="correoUsuario" required>
-
-            <label>Nombre de Usuario:</label>
-            <input type="text" name="username" id="usernameUsuario" required>
-
-            <div class="modal-buttons">
-                <button type="submit" class="btn-guardar">Guardar</button>
-                <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+        <header class="header">
+            <h1>Panel de Administración<br>Gestión de Usuarios Registrados</h1>
+            <button class="btn-agregar" onclick="abrirModal('agregar')">+ Agregar nuevo usuario</button>
+        </header>
+        
+        <main>
+            <div th:if="${mensajeExito}" class="alerta alerta-exito">
+                <p th:text="${mensajeExito}"></p>
             </div>
-        </form>
-    </div>
-</div>
+            
+            <table class="tabla-usuarios">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cédula</th>
+                        <th>Nombre Completo</th>
+                        <th>Correo</th>
+                        <th>Tipo de Usuario</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="usuario : ${listaUsuarios}"
+                        th:data-id="${usuario.id}"
+                        th:data-cedula="${usuario.cedula}"
+                        th:data-nombre="${usuario.nombre_completo}"
+                        th:data-correo="${usuario.correo}"
+                        th:data-contrasena="${usuario.contrasena}"
+                        th:data-tipo="${usuario.tipo_usuario}"
+                        class="fila-usuario"> 
 
-<script>
-function editarUsuario(id, nombre, correo, username) {
-    document.getElementById('idUsuario').value = id;
-    document.getElementById('nombreUsuario').value = nombre;
-    document.getElementById('correoUsuario').value = correo;
-    document.getElementById('usernameUsuario').value = username;
-    document.getElementById('modalUsuario').style.display = 'flex';
-}
+                        <td th:text="${usuario.id}">1</td>
+                        <td th:text="${usuario.cedula}">0999999999</td> 
+                        <td th:text="${usuario.nombre_completo}">Juan Pérez</td>
+                        <td th:text="${usuario.correo}">juan.perez@email.com</td>
+                        <td th:text="${usuario.tipo_usuario}">Cliente</td>
+                        
+                        <td class="acciones">
+                            <button class="btn-editar"
+                                    onclick="abrirModal('editar', this)"> 
+                                ✏
+                            </button>
+                            
+                            <a th:href="@{/gestionusuario/eliminar/{id}(id=${usuario.id})}" 
+                               class="btn-eliminar"
+                               onclick="return confirm('¿Confirmar la eliminación del usuario ' + [[${usuario.nombre_completo}]] + '?')">
+                                🗑
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
 
-function cerrarModal() {
-    document.getElementById('modalUsuario').style.display = 'none';
-}
-</script>
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <h3 id="modal-title">Agregar / Editar Usuario</h3>
+                
+                <form th:action="@{/gestionusuario/guardar}" method="post">
+                    
+                    <input type="hidden" name="id" id="idUsuario"> 
 
-</body>
+                    <label>ID:</label>
+                    <input type="text" id="idUsuarioDisplay" disabled placeholder="(Nuevo)"> 
+                    
+                    <label>Cédula:</label>
+                    <input type="text" name="cedula" id="cedulaUsuario" pattern="[0-9]{1,13}" title="Ingrese solo números" required>
+
+                    <label>Nombre Completo:</label>
+                    <input type="text" name="nombre_completo" id="nombreUsuario" required>
+                    
+                    <label>Correo Electrónico:</label>
+                    <input type="email" name="correo" id="correoUsuario" required>
+                    
+                    <label>Contraseña:</label>
+                    <input type="password" name="contrasena" id="contrasenaUsuario" placeholder="Ingrese nueva contraseña si desea cambiarla" required>
+                    
+                    <label>Tipo de Usuario:</label>
+                    <select name="tipo_usuario" id="tipoUsuario" required>
+                        <option value="Cliente">Cliente</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+
+                    <div class="btn-acciones-modal">
+                        <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                        <button type="submit" class="btn-guardar">Guardar Usuario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            // Función para abrir el modal y rellenar datos si es editar
+            function abrirModal(modo, elementoDisparador) {
+                const modal = document.getElementById('modal');
+                const title = document.getElementById('modal-title');
+                const form = modal.querySelector('form');
+                
+                // Elementos del formulario
+                const inpId = document.getElementById('idUsuario');
+                const inpIdDisplay = document.getElementById('idUsuarioDisplay');
+                const inpCedula = document.getElementById('cedulaUsuario');
+                const inpNombre = document.getElementById('nombreUsuario');
+                const inpCorreo = document.getElementById('correoUsuario');
+                const inpContra = document.getElementById('contrasenaUsuario');
+                const inpTipo = document.getElementById('tipoUsuario');
+                
+                if (modo === 'editar') {
+                    title.textContent = 'Editar Usuario';
+                    
+                    // Buscar la fila más cercana al botón presionado
+                    const fila = elementoDisparador.closest('.fila-usuario'); 
+
+                    // Cargar los datos desde los atributos data-* de la fila al formulario
+                    inpId.value = fila.dataset.id;           // El ID oculto se llena (esto activa el UPDATE en backend)
+                    inpIdDisplay.value = fila.dataset.id;    // Visual
+                    inpCedula.value = fila.dataset.cedula;
+                    inpNombre.value = fila.dataset.nombre;
+                    inpCorreo.value = fila.dataset.correo;
+                    inpTipo.value = fila.dataset.tipo; 
+                    
+                    // Contraseña: La cargamos para que no se pierda al guardar. 
+                    // (Si quieres que el usuario escriba una nueva obligatoriamente, déjalo en blanco)
+                    inpContra.value = fila.dataset.contrasena; 
+                    
+                } else {
+                    // Modo Agregar
+                    title.textContent = 'Agregar nuevo usuario';
+                    form.reset(); // Limpia todos los campos
+                    inpId.value = ''; // Asegura que el ID esté vacío (esto activa el INSERT en backend)
+                    inpIdDisplay.value = '(Nuevo)';
+                }
+                
+                modal.style.display = 'flex';
+            }
+
+            function cerrarModal() {
+                document.getElementById('modal').style.display = 'none';
+            }
+            
+            // Cerrar modal si se hace clic fuera del contenido
+            window.onclick = function(event) {
+                const modal = document.getElementById('modal');
+                if (event.target == modal) {
+                    cerrarModal();
+                }
+            }
+        </script>
+    </body>
 </html>
- 

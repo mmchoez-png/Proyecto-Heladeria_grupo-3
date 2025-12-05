@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.Sistemaheladeria.Sistemaheladeria.entity;
 
 import jakarta.persistence.Column;
@@ -18,8 +15,9 @@ import jakarta.persistence.Table;
 public class HeladeriaUsuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column (unique =true, length= 5)
+    @Column (unique =true, length= 15)
     private Integer id;
+    private String cedula;
     private String nombre_completo;
     private String correo;
     private String contrasena;
@@ -31,6 +29,14 @@ public class HeladeriaUsuario {
 
     public void setId(Integer id) {
         this.id = id;
+    }
+
+    public String getCedula() {
+        return cedula;
+    }
+
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
     }
 
     public String getNombre_completo() {
@@ -61,6 +67,11 @@ public class HeladeriaUsuario {
         return tipo_usuario;
     }
 
+    public void setTipo_usuario(String tipo_usuario) {
+        this.tipo_usuario = tipo_usuario;
+    }
+
+   
    
     
 }

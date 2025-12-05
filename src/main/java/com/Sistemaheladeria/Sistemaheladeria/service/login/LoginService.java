@@ -24,10 +24,16 @@ public class LoginService {
             if (usuario.getContrasena().equals(contrasena)) {
                 return usuario; // Autenticación exitosa
             }
-            
+             if (contrasena.equals(usuario.getContrasena())) {
+            return usuario;
+        }
         }
         
         
         return null; 
     }
+    
+ 
+       
+    
 }

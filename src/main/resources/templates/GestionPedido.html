@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Gestión de Pedidos - Sweet Ice</title>
+        <link th:href="@{menuAdm.css}" rel="stylesheet">
+    </head>
+    <body>
+
+        <nav class="menu-admin">
+            <a th:href="@{/inicioadmin}" class="menu-link">🏠 Inicio</a>
+            <a th:href="@{/gestionproducto}" class="menu-link">🍨 Productos</a>
+            <a th:href="@{/gestionpedido}" class="menu-link actual">🧾 Pedidos</a>
+            <a th:href="@{/gestionusuario}" class="menu-link">👥 Usuarios Registrados</a>
+            <a th:href="@{/reportes}" class="menu-link">📊 Reportes</a>
+            <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
+        </nav>
+
+        <header class="header">
+            <h1>Panel de Administración<br>Gestión de Pedidos</h1>
+            <button class="btn-agregar" onclick="abrirModal('agregar')">+ Agregar nuevo pedido</button>
+        </header>
+        
+        <main>
+            <div th:if="${mensajeExito}" class="alerta alerta-exito">
+                <p th:text="${mensajeExito}"></p>
+            </div>
+            
+            <table class="tabla-pedidos">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Número Pedido</th>
+                        <th>ID Usuario</th>
+                        <th>Fecha</th>
+                        <th>Precio Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="pedido : ${listaPedidos}"
+                        th:data-id="${pedido.id}"
+                        th:data-numero="${pedido.numero_pedido}"
+                        th:data-usuario="${pedido.usuario_id}"
+                        th:data-fecha="${pedido.fecha}"
+                        th:data-precio="${pedido.precio}"
+                        th:data-estado="${pedido.estado}"
+                        class="fila-pedido"> 
+
+                        <td th:text="${pedido.id}">1</td>
+                        <td th:text="${pedido.numero_pedido}">#001</td> 
+                        <td th:text="${pedido.usuario_id}">101</td>
+                        <td th:text="${pedido.fecha}">12/12/2025</td>
+                        <td th:text="${pedido.precio}">15.50</td>
+                        <td th:text="${pedido.estado}">Entregado</td>
+                        
+                        <td class="acciones">
+                            <button class="btn-editar"
+                                    onclick="abrirModal('editar', this)"> 
+                                ✏️
+                            </button>
+                            
+                            <a th:href="@{/gestionpedido/eliminar/{id}(id=${pedido.id})}" 
+                               class="btn-eliminar"
+                               onclick="return confirm('¿Confirmar la eliminación del pedido número ' + [[${pedido.numero_pedido}]] + '?')">
+                                🗑️
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+
+
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <h3 id="modal-title">Agregar / Editar Pedido</h3>
+                <form th:action="@{/gestionpedido/guardar}" method="post">
+                    <input type="hidden" name="id" id="idPedido"> 
+
+                    <label>Número de Pedido:</label>
+                    <input type="text" name="numero_pedido" id="numeroPedido" required>
+
+                    <label>ID Usuario:</label>
+                    <input type="text" name="usuario_id" id="usuarioId" required>
+
+                    <label>Fecha:</label>
+                    <input type="text" name="fecha" id="fechaPedido" required>
+
+                    <label>Precio Total:</label>
+                    <input type="number" step="0.01" name="precio" id="precioPedido" required>
+
+                    <label>Estado:</label>
+                    <select name="estado" id="estadoPedido">
+                        <option value="Pendiente">Pendiente</option>
+                        <option value="En Preparacion">En Preparación</option>
+                        <option value="Enviado">Enviado</option>
+                        <option value="Entregado">Entregado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn-guardar">Guardar</button>
+                        <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            // JavaScript para manejar AGREGAR (limpiar) y EDITAR (cargar datos)
+            function abrirModal(modo, elementoDisparador) {
+                const modal = document.getElementById('modal');
+                const title = document.getElementById('modal-title');
+                const form = modal.querySelector('form');
+                
+                if (modo === 'editar') {
+                    title.textContent = 'Editar Pedido';
+                    
+                    // Identificar la fila (<tr>) padre del botón que se presionó
+                    const fila = elementoDisparador.closest('.fila-pedido'); 
+
+                    // Leer los datos usando .dataset 
+                    document.getElementById('idPedido').value = fila.dataset.id;
+                    document.getElementById('numeroPedido').value = fila.dataset.numero;
+                    document.getElementById('usuarioId').value = fila.dataset.usuario;
+                    document.getElementById('fechaPedido').value = fila.dataset.fecha;
+                    document.getElementById('precioPedido').value = fila.dataset.precio;
+                    document.getElementById('estadoPedido').value = fila.dataset.estado; 
+                    
+                } else {
+                    title.textContent = 'Agregar nuevo pedido';
+                    form.reset(); 
+                    document.getElementById('idPedido').value = ''; 
+                }
+                
+                modal.style.display = 'flex';
+            }
+
+            function cerrarModal() {
+                document.getElementById('modal').style.display = 'none';
+            }
+        </script>
+    </body>
+</html>

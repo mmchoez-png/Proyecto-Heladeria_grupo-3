@@ -1,75 +1,55 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.Sistemaheladeria.Sistemaheladeria.controller;
 
-import com.Sistemaheladeria.Sistemaheladeria.entity.HeladeriaComentarios;
 import com.Sistemaheladeria.Sistemaheladeria.service.ComentarioService;
-import jakarta.transaction.Transactional;
-import java.util.List;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 
-
-
-@RestController
-@RequestMapping("/api/comentarios")
+@Controller
+@RequestMapping("/comentarios")
 public class ComentariosController {
-     @Autowired
-    
-      private ComentarioService comentarioservice;
-    
-    @GetMapping
-    
-    
-     public  List <HeladeriaComentarios> lista(){
-    
-       return comentarioservice.listar();
+
+    @Autowired
+    private ComentarioService comentariosService; // El nombre del Service inyectado es correcto
+
+    private static final String ID_SESSION_KEY = "usuarioId"; 
+
+    // Mapeo para cargar la página (GET) -> localhost:8083/comentarios
+    @GetMapping({"/", ""})
+    public String mostrarComentarios() {
+        return "Comentarios"; 
     }
     
-    @PostMapping
-    @Transactional
-    public HeladeriaComentarios insertar(@RequestBody HeladeriaComentarios comentario){
+    // Mapeo para guardar el comentario (POST) -> localhost:8083/comentarios/guardar
+    @PostMapping("/guardar")
+    @ResponseBody 
+    public String guardarComentario(
+            @RequestParam("calificacion") String estrellas, 
+            @RequestParam("opinion") String opinion, 
+            HttpSession session) {
+
+        Object usuarioIdObj = session.getAttribute(ID_SESSION_KEY);
+
+        if (usuarioIdObj == null) {
+            return "ERROR: Sesión expirada. Inicie sesión nuevamente.";
+        }
         
+        String usuarioId = usuarioIdObj.toString();
         
-      return  comentarioservice.insertar(comentario);
-    
-    
-      
-      
-    
+        try {
+            comentariosService.guardarComentario(usuarioId, estrellas, opinion);
+            return "SUCCESS";
+
+        } catch (Exception e) {
+            // Imprime el error completo en la consola del servidor
+            System.err.println("Error al guardar comentario:");
+            e.printStackTrace(); 
+            return "ERROR: No se pudo guardar el comentario debido a un error interno.";
+        }
     }
-    @PutMapping
-    @Transactional
-    public HeladeriaComentarios actualizar (@RequestBody HeladeriaComentarios comentario){
-        
-        return comentarioservice.actualizar(comentario);
-    
-    
-    }
-    
-    
-    @DeleteMapping
-    @Transactional
-    
-    
-    public void eliminar(@RequestBody HeladeriaComentarios comentario){
-        
-        
-        comentarioservice.eliminar(comentario);
-        
-        
-    
-    
-    
-    }
-    
-    
 }

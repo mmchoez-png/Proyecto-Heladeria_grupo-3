@@ -1,97 +1,102 @@
-
 package com.Sistemaheladeria.Sistemaheladeria.Controllerfrontend;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class Viewcontroller {
-    // Mapea la ruta raíz (ej. http://localhost:8083/) y /presentacion
-    @GetMapping({"/", "/presentacion"})
-    public String mostrarPresentacion() {
-        // Spring Boot buscará la plantilla en /templates/Presentacion.html
-        return "Presentacion"; 
-    }
     
-      @GetMapping({"/productos"})
-    public String mostrarProductos() {
-        // Spring Boot buscará la plantilla en /templates/Presentacion.html
-        return "Productos"; 
+    
+
+    private boolean isNotAdministrador(HttpSession session) {
+        String tipoUsuario = (String) session.getAttribute("usuarioTipo");
+        // Debe ser administrador
+        return tipoUsuario == null || !"administrador".equalsIgnoreCase(tipoUsuario);
     }
 
-    // Mapea la ruta para Historia
+    private boolean isNotCliente(HttpSession session) {
+        String tipoUsuario = (String) session.getAttribute("usuarioTipo");
+
+        return tipoUsuario == null || !"cliente".equalsIgnoreCase(tipoUsuario);
+    }
+
+    @GetMapping({"/", "/presentacion"})
+    public String mostrarPresentacion() {
+        return "Presentacion";
+    }
+
+  
+
     @GetMapping("/historia")
     public String mostrarHistoria() {
-        // Spring Boot buscará la plantilla en /templates/Historia.html
         return "Historia";
     }
 
-    @GetMapping("/usuario")
-    public String mostrarPanelUsuario() {
-        // Esto devolverá tu plantilla 'inicio_usuario.html'
-        return "inicio_usuario"; 
-    }
-    
-    // Mapeo para el panel de administrador
-    @GetMapping("/inicioadmin")
-    public String mostrarPanelAdmin() {
-        // Esto devolverá la plantilla 'inicio_admin.html'
-        return "inicio_admin"; 
-    }
-
-    // Mapea la ruta para registro
     @GetMapping("/registro")
     public String mostrarRegistro() {
-        // Spring Boot buscará la plantilla en /templates/registro.html
-        return "registro"; 
+        return "registro";
     }
-     @GetMapping("/cambiar")
-    public String mostrarcambiar() {
-        // Spring Boot buscará la plantilla en /templates/registro.html
-        return "cambiar"; 
-    }
-     @GetMapping("/recuperar")
-    public String mostrarrecuperar() {
-      
-        return "recuperar"; 
-    }
-     @GetMapping("/soporte")
-    public String mostrarSoporte() {
-      
-        return "soporte"; 
-    }
-   @GetMapping("/productousuario")
-    public String mostrarProductoUsuario() {
-      
-        return "productousuario"; 
-    }
-   
-       @GetMapping("/histrorial")
-    public String mostrarHistorial() {
-      
-        return "historial"; 
-    }
-        @GetMapping("/gestionproducto")
-    public String mostrarGestionProducto() {
-      
-        return "gestionproducto"; 
-    }
-          @GetMapping("/editar")
-    public String mostrarEditar() {
-      
-        return "editar"; 
-    }
-            @GetMapping("/comentarios")
-    public String mostrarComentarios() {
-      
-        return "comentarios"; 
-    }
-              @GetMapping("/carrito")
-    public String mostrarCarrito() {
-      
-        return "carrito"; 
-    }
-    
 
-    
+    @GetMapping("/recuperar")
+    public String mostrarrecuperar() {
+        return "recuperar";
+    }
+
+    @GetMapping("/cambiar")
+    public String mostrarcambiar() {
+
+        return "cambiar";
+    }
+
+    @GetMapping("/inicioadmin")
+    public String mostrarInicioadmin(HttpSession session) {
+        if (isNotAdministrador(session)) {
+
+            return "redirect:/login";
+        }
+        return "inicioadmin";
+    }
+
+   
+
+  
+   
+      @GetMapping("/reportes")
+    public String mostrarReportes(HttpSession session) {
+        if (isNotAdministrador(session)) {
+            return "redirect:/login";
+        }
+        return "reportes";
+    }
+
+
+  
+    @GetMapping("/usuario")
+    public String mostrarInicioUsuario(HttpSession session) {
+        if (isNotCliente(session)) {
+            return "redirect:/login";
+        }
+        return "iniciousuario";
+    }
+
+  
+
+
+
+    @GetMapping("/soporte")
+    public String mostrarSoporte(HttpSession session) {
+        if (isNotCliente(session)) {
+            return "redirect:/login";
+        }
+        return "soporte";
+    }
+
+ 
+
+
+   
+
 }
+   
+

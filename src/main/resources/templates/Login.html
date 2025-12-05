@@ -1,3 +1,11 @@
+<div th:if="${param.enviado}" class="alert alert-success" style="padding: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 5px; margin-bottom: 20px;">
+        <p>
+            ✅ ¡Recuperación Exitosa! Se ha enviado un correo electrónico con las instrucciones para restablecer tu contraseña a la dirección 
+            <strong th:text="${param.email}">[email del usuario]</strong>.
+            Por favor, revisa tu bandeja de entrada (y la carpeta de spam).
+        </p>
+    </div>
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>

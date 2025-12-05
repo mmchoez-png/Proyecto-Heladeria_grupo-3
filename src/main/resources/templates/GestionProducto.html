@@ -1,109 +1,176 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Gestión de Productos - Sweet Ice</title>
-    <link th:href="@{menuAdm.css}" rel="stylesheet">
-</head>
-<body>
+    <head>
+        <meta charset="UTF-8">
+        <title>Gestión de Productos - Sweet Ice</title>
+        <link th:href="@{menuAdm.css}" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    </head>
+    <body>
 
-<nav class="menu-admin">
-    <a th:href="@{/admin}" class="menu-link">🏠 Inicio</a>
-    <a th:href="@{/admin/productos}" class="menu-link actual">🍨 Productos</a>
-    <a th:href="@{/admin/pedidos}" class="menu-link">🧾 Pedidos</a>
-    <a th:href="@{/admin/usuarios}" class="menu-link">👥 Usuarios Registrados</a>
-    <a th:href="@{/admin/reportes}" class="menu-link">📊 Reportes</a>
-    <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
-</nav>
+        <nav class="menu-admin">
+            <a th:href="@{/inicioadmin}" class="menu-link">🏠 Inicio</a>
+            <a th:href="@{/gestionproducto}" class="menu-link actual">🍨 Productos</a>
+            <a th:href="@{/gestionpedido}" class="menu-link">🧾 Pedidos</a>
+            <a th:href="@{/gestionusuario}" class="menu-link">👥 Usuarios Registrados</a>
+            <a th:href="@{/reportes}" class="menu-link">📊 Reportes</a>
+            <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
+        </nav>
 
-<header class="header">
-    <h1>Panel de Administración<br>Sweet Ice</h1>
-    <button class="btn-agregar" onclick="abrirModal()">+ Agregar nuevo producto</button>
-</header>
+        <header class="header">
+            <h1>Panel de Administración<br>Gestión de Productos</h1>
+            <button class="btn-agregar" onclick="abrirModal('agregar')">+ Agregar nuevo producto</button>
+        </header>
 
-<main>
-    <table class="tabla-productos">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Imagen</th>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Categoría</th>
-                <th>Estado</th>
-                <th>Acciones</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="producto : ${listaProductos}">
-                <td th:text="${producto.id}">1</td>
-                <td><img th:src="@{${producto.imagen}}" class="img-prod" alt="Producto"></td>
-                <td th:text="${producto.nombre}">Nombre</td>
-                <td th:text="'$' + ${producto.precio}">$0.00</td>
-                <td th:text="${producto.categoria}">Categoría</td>
-                <td th:text="${producto.estado}">Activo</td>
-                <td class="acciones">
-                    <button class="btn-editar"
-                        th:onclick="'editarProducto(\'' + ${producto.id} + '\', \'' + ${producto.nombre} + '\', \'' + ${producto.precio} + '\', \'' + ${producto.categoria} + '\', \'' + ${producto.estado} + '\')'">
-                        ✏️
-                    </button>
-                    <a th:href="@{/admin/productos/eliminar/{id}(id=${producto.id})}" 
-                       class="btn-eliminar" 
-                       onclick="return confirm('¿Eliminar producto?')">🗑️</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
-</main>
-
-<!-- Modal agregar/editar -->
-<div class="modal" id="modal">
-    <div class="modal-content">
-        <h3>Agregar / Editar producto</h3>
-        <form th:action="@{/admin/productos}" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="accion" id="accion" value="guardar">
-            <input type="hidden" name="id" id="id">
-
-            <label>Imagen:</label>
-            <input type="file" name="imagen">
-
-            <label>Nombre:</label>
-            <input type="text" name="nombre" id="nombre" required>
-
-            <label>Categoría:</label>
-            <select name="categoria" id="categoria">
-                <option>Cremas</option>
-                <option>Frutas</option>
-                <option>Especiales</option>
-            </select>
-
-            <label>Precio:</label>
-            <input type="number" step="0.01" name="precio" id="precio" required>
-
-            <label>Estado:</label>
-            <select name="estado" id="estado">
-                <option>Activo</option>
-                <option>Inactivo</option>
-            </select>
-
-            <div class="modal-buttons">
-                <button type="submit" class="btn-guardar">Guardar</button>
-                <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+        <main>
+            <div th:if="${mensajeExito}" class="alerta alerta-exito">
+                <p th:text="${mensajeExito}"></p>
             </div>
-        </form>
-    </div>
-</div>
+            <div th:if="${mensajeError}" class="alerta alerta-error">
+                <p th:text="${mensajeError}"></p>
+            </div>
 
-<script>
-    function abrirModal() {
-        document.getElementById('modal').style.display = 'flex';
-    }
-    function cerrarModal() {
-        document.getElementById('modal').style.display = 'none';
-    }
-</script>
+            <table class="tabla-productos">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Precio ($)</th>
+                        <th>Categoría ID</th>
+                        <th>Estado</th>
+                        <th class="acciones-header">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="producto : ${listaProductos}"
+                        th:data-id="${producto.id}"
+                        th:data-nombre="${producto.nombre}"
+                        th:data-precio="${producto.precio}"
+                        th:data-categoria="${producto.categoria_id}"
+                        th:data-estado="${producto.estado}"
+                        th:data-imagen="${producto.imagen}"
+                        class="fila-producto">
 
-</body>
+                        <td th:text="${producto.id}"></td>
+                        <td>
+                            <img th:src="@{/productos/imagen/{nombreImagen}(nombreImagen=${producto.imagen})}"
+                                 alt="Imagen de Producto" 
+                                 style="width: 50px; height: 50px; border-radius: 5px;">
+                        </td>
+                        <td th:text="${producto.nombre}"></td>
+                        <td th:text="${producto.precio}"></td>
+                        <td th:text="${producto.categoria_id}"></td>
+                        <td th:text="${producto.estado}"></td>
+
+                        <td>
+                            <button class="btn-accion modificar" 
+                                    onclick="abrirModal('editar', this)" 
+                                    title="Modificar producto">
+                                <i class="fas fa-edit"></i> 
+                            </button>
+
+                            <a th:href="@{/gestionproducto/eliminar/{id}(id=${producto.id})}" 
+                               class="btn-accion eliminar" 
+                               title="Eliminar producto"
+                               onclick="return confirm('¿Estás seguro de que quieres eliminar el producto: ' + [[${producto.nombre}]] + '?');">
+                                <i class="fas fa-trash-alt"></i> 
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+        
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <h3 id="modal-title">Agregar / Editar producto</h3>
+
+                <form th:action="@{/gestionproducto/guardar}" method="post" enctype="multipart/form-data">
+
+                    <input type="hidden" id="idProducto" name="id"> 
+                    <input type="hidden" id="imagenActual" name="imagen"> 
+
+                    <label>Imagen Actual:</label>
+                    <p id="nombreImagenActual"></p>
+
+                    <label>Subir Nueva Imagen:</label>
+                    <input type="file" name="file" accept="image/*"> 
+
+                    <label>Nombre:</label>
+                    <input type="text" name="nombre" id="nombreProducto" required> 
+
+                    <label>Categoría:</label>
+                    <select name="categoria_id" id="categoriaProducto"> 
+                        <option value="Cremas">Cremas</option>
+                        <option value="Frutas">Frutas</option>
+                        <option value="Especiales">Especiales</option>
+                    </select>
+
+                    <label>Precio:</label>
+                    <input type="number" step="0.01" name="precio" id="precioProducto" min="1" required> 
+                    
+                     <label>Estado:</label>
+                    <select name="estado" id="estadoProducto">
+                        <option value="Activo">Activo</option>
+                        <option value="Inactivo">Inactivo</option>
+                        <option value="Entregado">Entregado</option>
+                        <option value="Cancelado">Cancelado</option>
+                    </select>
+
+                    <div class="modal-buttons">
+                        <button type="submit" class="btn-guardar">Guardar Producto</button> 
+                        <button type="button" class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+                    </div>
+                </form>
+
+            </div> 
+        </div> 
+
+        <script>
+         function abrirModal(modo, elementoDisparador) {
+             const modal = document.getElementById('modal');
+             const title = document.getElementById('modal-title');
+             const form = modal.querySelector('form');
+        
+             if (modo === 'editar') {
+                 title.textContent = 'Editar producto';
+            
+                 const fila = elementoDisparador.closest('.fila-producto'); 
+
+                 document.getElementById('idProducto').value = fila.dataset.id;
+                 document.getElementById('nombreProducto').value = fila.dataset.nombre;
+                 document.getElementById('precioProducto').value = fila.dataset.precio;
+                 
+                 // Selecciona la opción correcta en las listas desplegables
+                 document.getElementById('categoriaProducto').value = fila.dataset.categoria; 
+                 document.getElementById('estadoProducto').value = fila.dataset.estado; 
+            
+                 document.getElementById('imagenActual').value = fila.dataset.imagen; 
+                 document.getElementById('nombreImagenActual').textContent = 'Nombre de imagen actual: ' + fila.dataset.imagen;
+                 
+                 form.querySelector('input[type="file"]').value = '';
+            
+             } else {
+                 // Modo "Agregar"
+                 title.textContent = 'Agregar nuevo producto';
+                 form.reset(); 
+                 document.getElementById('idProducto').value = ''; 
+            
+                 document.getElementById('imagenActual').value = '';
+                 document.getElementById('nombreImagenActual').textContent = '';
+                 
+                 // Establece las opciones por defecto para un nuevo producto
+                 document.getElementById('categoriaProducto').value = 'Cremas';
+                 document.getElementById('estadoProducto').value = 'Activo'; 
+             }
+        
+             modal.style.display = 'flex';
+         }
+
+         function cerrarModal() {
+             document.getElementById('modal').style.display = 'none';
+         }
+        </script>
+    </body>
 </html>
- 
-

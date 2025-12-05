@@ -1,4 +1,3 @@
-
 body {
     font-family: 'Poppins', Arial, sans-serif;
     background: linear-gradient(to right, #fceabb, #f8b500);
@@ -51,7 +50,7 @@ header nav ul li a:hover {
     color: #333;
 }
 
-/* Cards container */
+/* Cards container (Panel de usuario) */
 .cards-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr); /* 3 cards por fila */
@@ -71,7 +70,7 @@ header nav ul li a:hover {
     }
 }
 
-/* Cards */
+/* Cards (Panel de usuario) */
 .card {
     background: #fff;
     border-radius: 20px;
@@ -379,19 +378,23 @@ tr:hover {
     margin-top: 30px;
 }
 /* ===================================== */
-/*      SWEET ICE – Estilos Productos    */
+/* SWEET ICE – Estilos Productos    */
+/* (NUEVA SECCIÓN: Mapeo para /productousuario) */
 /* ===================================== */
 
-/* Contenedor principal de productos */
+/* Contenedor principal de productos: Le damos un fondo blanco que cubra el degradado amarillo del body. */
 .productos-container {
     max-width: 1200px;
     margin: 40px auto;
     text-align: center;
-    padding: 0 20px;
+    padding: 20px;
+    background-color: #ffffff; /* *FONDO BLANCO PARA CUBRIR EL BODY AMARILLO* */
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05); /* Sombra suave para que flote sobre el fondo del body */
 }
 
-.productos-container h1 {
-    color: #ff6f61; /* color Sweet Ice */
+.main-title { /* Título principal */
+    color: #ff6f61; /* Color principal de Sweet Ice */
     font-size: 2.5em;
     margin-bottom: 10px;
 }
@@ -402,15 +405,17 @@ tr:hover {
     font-size: 1.1em;
 }
 
-/* === Grilla de productos === */
+/* === Grilla de productos (El diseño de 4 columnas) === */
 .grid-productos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    /* 4 columnas en pantallas grandes */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
     gap: 30px;
     padding-bottom: 50px;
+    padding-top: 20px;
 }
 
-/* === Card de producto (sin tocar .card original) === */
+/* === Card de producto === */
 .card-producto {
     background-color: #ffffff;
     border-radius: 20px;
@@ -420,36 +425,44 @@ tr:hover {
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
 }
 
 .card-producto:hover {
     transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
 }
 
-/* Imagen circular */
-.img-circle-producto {
+/* === Contenedor de Imagen (Para darle la forma circular/armoniosa) === */
+.img-wrapper { 
     width: 180px;
     height: 180px;
-    background-color: white;
-    border-radius: 50%;
     overflow: hidden;
+    border-radius: 50%; /* *Importante: Lo hace circular* */
+    margin: 0 auto 15px;
+    border: 4px solid #fceabb; /* Borde suave de color claro (similar al original) */
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 5px solid #ff6f61; /* Sweet Ice */
-    margin-bottom: 15px;
 }
 
-.img-circle-producto img {
+.img-wrapper img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* Recorta la imagen para ajustarse al círculo */
 }
+
 
 .card-producto h3 {
     color: #ff6f61;
-    margin: 10px 0;
+    margin: 10px 0 5px 0;
     font-size: 1.4em;
+}
+
+.producto-descripcion { 
+    color: #757575;
+    font-size: 0.9em;
+    margin-bottom: 10px;
 }
 
 .producto-precio {
@@ -470,106 +483,15 @@ tr:hover {
     font-size: 1em;
     font-weight: bold;
     transition: background 0.3s;
-    width: 80%;
+    width: 90%;
 }
 
 .btn-agregar-producto:hover {
     background-color: #ff8533;
 }
+
 /* ============================= */
-/*   ESTILOS PARA HISTORIAL     */
-/* ============================= */
-
-.historial-page {
-    background-color: #ffeef5 !important; /* Fondo rosado suave */
-}
-
-/* Header específico */
-.historial-page header {
-    background-color: #ff80ab !important;
-    padding: 15px 40px !important;
-}
-
-.historial-page header .logo {
-    color: white !important;
-    font-size: 1.5em;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.historial-page header .btn-volver {
-    background-color: white !important;
-    color: #d81b60 !important;
-    padding: 8px 15px;
-    border-radius: 20px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-/* Contenido */
-.historial-page .container {
-    max-width: 1000px;
-    margin: 40px auto !important;
-    background-color: white;
-    padding: 30px !important;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-.historial-page h1 {
-    color: #d81b60 !important;
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-/* Tabla */
-.historial-page table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.historial-page th {
-    background-color: #f8bbd0;
-    color: #880e4f;
-    padding: 15px;
-    text-align: left;
-}
-
-.historial-page td {
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    color: #555;
-}
-
-.historial-page tr:hover {
-    background-color: #fff9fc;
-}
-
-/* Estados */
-.historial-page .estado {
-    padding: 5px 10px;
-    border-radius: 10px;
-    font-size: 0.9em;
-    font-weight: bold;
-}
-
-.historial-page .entregado {
-    background-color: #c8e6c9;
-    color: #2e7d32;
-}
-
-.historial-page .pendiente {
-    background-color: #fff9c4;
-    color: #fbc02d;
-}
-
-.historial-page .btn-ver {
-    color: #1976d2;
-    text-decoration: none;
-    font-weight: bold;
-}
-/* ============================= */
-/*   ESTILOS PARA HISTORIAL     */
+/* ESTILOS PARA HISTORIAL     */
 /* ============================= */
 
 .historial-page {
@@ -660,9 +582,8 @@ tr:hover {
     text-decoration: none;
     font-weight: bold;
 }
-
 /* ================================== */
-/*   ESTILOS PARA PÁGINA DE COMENTARIOS */
+/* ESTILOS PARA PÁGINA DE COMENTARIOS */
 /* ================================== */
 
 .comentarios-page {
@@ -758,176 +679,6 @@ tr:hover {
     color: #666; 
     font-style: italic; 
 }
-/* ============================= */
-/*   ESTILOS PARA HISTORIAL     */
-/* ============================= */
-
-.historial-page {
-    background-color: #ffeef5 !important; /* Fondo rosado suave */
-}
-
-/* Contenido */
-.historial-page .container {
-    max-width: 1000px;
-    margin: 40px auto !important;
-    background-color: white;
-    padding: 30px !important;
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-.historial-page h1 {
-    color: #d81b60 !important;
-    text-align: center;
-    margin-bottom: 30px;
-}
-
-/* Tabla */
-.historial-page table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.historial-page th {
-    background-color: #f8bbd0;
-    color: #880e4f;
-    padding: 15px;
-    text-align: left;
-}
-
-.historial-page td {
-    padding: 15px;
-    border-bottom: 1px solid #eee;
-    color: #555;
-}
-
-.historial-page tr:hover {
-    background-color: #fff9fc;
-}
-
-/* Estados */
-.historial-page .estado {
-    padding: 5px 10px;
-    border-radius: 10px;
-    font-size: 0.9em;
-    font-weight: bold;
-}
-
-.historial-page .entregado {
-    background-color: #c8e6c9;
-    color: #2e7d32;
-}
-
-.historial-page .pendiente {
-    background-color: #fff9c4;
-    color: #fbc02d;
-}
-
-.historial-page .btn-ver {
-    color: #1976d2;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-/* ================================== */
-/*   ESTILOS PARA PÁGINA DE COMENTARIOS */
-/* ================================== */
-
-.comentarios-page {
-    background-color: #ffeef5 !important;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-}
-
-/* Contenedor principal */
-.comentarios-page .container {
-    max-width: 800px;
-    margin: 40px auto !important;
-    padding: 0 20px;
-}
-
-/* Caja para escribir comentario */
-.comentarios-page .form-box {
-    background-color: white;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    margin-bottom: 40px;
-}
-
-.comentarios-page h2 {
-    color: #c2185b;
-    margin-top: 0;
-}
-
-.comentarios-page .form-group {
-    margin-bottom: 15px;
-}
-
-.comentarios-page label {
-    display: block;
-    font-weight: bold;
-    color: #555;
-    margin-bottom: 5px;
-}
-
-.comentarios-page textarea,
-.comentarios-page select {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ffc1e3;
-    border-radius: 10px;
-    box-sizing: border-box;
-}
-
-.comentarios-page textarea {
-    height: 100px;
-    resize: none;
-}
-
-.comentarios-page .btn-publicar {
-    background-color: #d81b60;
-    color: white;
-    border: none;
-    padding: 10px 30px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 1em;
-}
-
-.comentarios-page .btn-publicar:hover {
-    background-color: #ad1457;
-}
-
-/* Lista de comentarios */
-.comentarios-page .review-card {
-    background-color: white;
-    border-radius: 15px;
-    padding: 20px;
-    margin-bottom: 20px;
-    border-left: 5px solid #ff80ab;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-}
-
-.comentarios-page .user-info {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-}
-
-.comentarios-page .username {
-    font-weight: bold;
-    color: #333;
-}
-
-.comentarios-page .stars {
-    color: #ffc107;
-}
-
-.comentarios-page .comment-text {
-    color: #666;
-    font-style: italic;
-}
 body.soporte-page {
     background-color: #ffeef5;
     margin: 0;
@@ -1020,4 +771,32 @@ input:focus, textarea:focus {
     font-size: 1.5em;
     display: block;
     margin-bottom: 5px;
+}
+/* Añadir o verificar en menuAdm.css */
+
+.btn-accion {
+    font-size: 1.1em;
+    margin: 0 5px;
+    padding: 5px;
+    text-decoration: none;
+    transition: color 0.2s;
+    display: inline-block; 
+}
+
+/* Estilo para el icono de Modificar (Lápiz) */
+.btn-accion.modificar {
+    color: #ff6f61; /* Color principal */
+}
+
+.btn-accion.modificar:hover {
+    color: #ff8533;
+}
+
+/* Estilo para el icono de Eliminar (Basura) */
+.btn-accion.eliminar {
+    color: #dc3545; /* Rojo de peligro */
+}
+
+.btn-accion.eliminar:hover {
+    color: #c82333;
 }

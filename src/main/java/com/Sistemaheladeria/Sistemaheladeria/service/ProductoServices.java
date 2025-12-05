@@ -1,55 +1,44 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.Sistemaheladeria.Sistemaheladeria.service;
 
 import com.Sistemaheladeria.Sistemaheladeria.entity.HeladeriaProductos;
 import com.Sistemaheladeria.Sistemaheladeria.repository.Productos;
 import java.util.List;
+import java.util.Optional; 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-
 
 @Service
 public class ProductoServices {
     
-     @Autowired
-     
-     
-     private Productos productorepo;
+    @Autowired
+    private Productos productoRepo; 
     
+    // Inserta un nuevo producto
     public HeladeriaProductos insertar (HeladeriaProductos producto){
-        
-        
-        return productorepo.save(producto);
-        
+        return productoRepo.save(producto);
     }
     
+    // Actualiza un producto existente
     public HeladeriaProductos actualizar (HeladeriaProductos producto){
-        
-        
-         return productorepo.save(producto);
-    
+         return productoRepo.save(producto);
     }
     
+    // LISTAR TODOS (Para el Administrador - Muestra Activos e Inactivos)
     public List <HeladeriaProductos> listar(){
-        
-        
-        return productorepo.findAll();
-        
-   
+        return productoRepo.findAll();
     }
     
-    public void  eliminar (HeladeriaProductos producto){
-        
-        productorepo.delete(producto);
-        
-       
-    
+    // ✅ NUEVO MÉTODO (Para el Usuario - Muestra SOLO Activos)
+    public List<HeladeriaProductos> listarActivos() {
+        return productoRepo.findByEstado("Activo");
     }
     
+    public void eliminar (HeladeriaProductos producto){
+        productoRepo.delete(producto);
+    }
     
-    
+    // Buscar por ID (para editar)
+    public Optional<HeladeriaProductos> buscarPorId(Integer id) {
+        return productoRepo.findById(id);
+    }
 }

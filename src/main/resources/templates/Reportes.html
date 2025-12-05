@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes - Sweet Ice 📊</title>
+    <link rel="stylesheet" th:href="@{menuAdm.css}"/> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="header admin-header">
+    <div class="admin-header-left">
+        <a th:href="@{/inicioadmin}" class="btn-back">← Volver al Panel</a>
+    </div>
+    <div class="admin-header-center">
+        <h1>Panel de Reportes y Estadísticas</h1>
+    </div>
+</header>
+
+<main class="report-container">
+    <nav class="menu-admin">
+        <a th:href="@{/inicioadmin}" class="menu-link">🏠 Inicio</a>
+        <a th:href="@{/gestionproducto}" class="menu-link">🍨 Productos</a>
+        <a th:href="@{/gestionpedido}" class="menu-link actual">🧾 Pedidos</a>
+        <a th:href="@{/gestionusuario}" class="menu-link">👥 Usuarios Registrados</a>
+        <a th:href="@{/reportes}" class="menu-link">📊 Reportes</a>
+        <a th:href="@{/logout}" class="menu-link salir">🚪 Cerrar sesión</a>
+    </nav>
+
+    <section class="indicadores">
+        <div class="card-indicador">
+            <h4>Total Ventas</h4>
+            <p th:text="${#numbers.formatCurrency(totalVentas)}">$0.00</p>
+        </div>
+        <div class="card-indicador">
+            <h4>Unidades Vendidas</h4>
+            <p th:text="${#numbers.formatInteger(unidadesVendidas, 0, 'POINT')}">0</p>
+        </div>
+        <div class="card-indicador">
+            <h4>Ticket Promedio</h4>
+            <p th:text="${#numbers.formatCurrency(ticketPromedio)}">$0.00</p>
+        </div>
+    </section>
+
+    <section class="graficos">
+        <h3>Ventas por sabor 🍨</h3>
+        <canvas id="graficoSabor"></canvas>
+    </section>
+
+    <section class="graficos">
+        <h3>Ingresos por mes 💰</h3>
+        <canvas id="graficoIngresos"></canvas>
+    </section>
+
+    <section class="tabla-vendedores">
+        <h3>Mejores vendedores 🏅</h3>
+        <table class="tabla-productos">
+            <thead>
+                <tr>
+                    <th>Vendedor</th>
+                    <th>Total Ventas ($)</th>
+                    <th>Pedidos Atendidos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${#lists.isEmpty(listaVendedores)}">
+                    <td colspan="3">No hay datos de vendedores disponibles.</td>
+                </tr>
+                <tr th:each="vendedor : ${listaVendedores}">
+                    <td th:text="${vendedor.nombre}">Nombre del Vendedor</td>
+                    <td th:text="${#numbers.formatCurrency(vendedor.totalVentas)}">$0.00</td>
+                    <td th:text="${vendedor.pedidosAtendidos}">0</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</main>
+
+  
+ 
+    <script th:inline="javascript">
+    
+
+    
+    // 2. Ejecuta el código de Chart.js
+    if (saborLabels && saborLabels.length > 0) {
+        var ctxSabor = document.getElementById('graficoSabor').getContext('2d');
+        var graficoSabor = new Chart(ctxSabor, {
+            type: 'bar',
+            data: {
+                labels: saborLabels, // Usa la variable JS
+                datasets: [{
+                    label: 'Unidades vendidas',
+                    data: saborData, // Usa la variable JS
+                    backgroundColor: 'rgba(255, 99, 132, 0.5)'
+                }]
+            }
+        });
+    }
+    
+
+
+
+        /* Gráfico de ventas por sabor */
+        if (saborLabels && saborLabels.length > 0) {
+            var ctxSabor = document.getElementById('graficoSabor').getContext('2d');
+            new Chart(ctxSabor, {
+                type: 'bar',
+                data: {
+                    labels: saborLabels,
+                    datasets: [{
+                        label: 'Unidades vendidas',
+                        data: saborData,
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        /* Gráfico de ingresos por mes */
+        if (ingresosLabels && ingresosLabels.length > 0) {
+            var ctxIngresos = document.getElementById('graficoIngresos').getContext('2d');
+            new Chart(ctxIngresos, {
+                type: 'line',
+                data: {
+                    labels: ingresosLabels,
+                    datasets: [{
+                        label: 'Ingresos ($)',
+                        data: ingresosData,
+                        backgroundColor: 'rgba(54, 162, 235, 0.4)',
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        borderWidth: 2,
+                        tension: 0.4, // Suaviza la línea
+                            fill: true
+                        }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            // Añadir formato de moneda al eje Y (requiere Chart.js y posiblemente una librería de utilidades)
+                            // Para simplificar, lo dejamos con números planos.
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+
+
+</script>
+
+</body>
+</html>
